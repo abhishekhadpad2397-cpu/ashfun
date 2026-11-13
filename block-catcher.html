@@ -197,7 +197,9 @@
       color: #fff;
     }
 
-    .result-actions .share-button:hover { background: #383a34; }
+    .result-actions .share-button:hover {
+      background: #383a34;
+    }
 
     .share-status {
       min-height: 18px;
@@ -205,6 +207,143 @@
       color: #666;
       font-size: 11px;
       line-height: 1.5;
+    }
+
+    /* Sharing modal */
+
+    .share-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.45);
+      overflow-y: auto;
+    }
+
+    .share-modal.show {
+      display: flex;
+    }
+
+    .share-card {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 24px;
+      border: 1px solid #e5e5e5;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+      margin: auto;
+    }
+
+    .share-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .share-card-header h3 {
+      margin: 0;
+      font-size: 19px;
+      color: #20211e;
+    }
+
+    .share-close {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #ddd;
+      border-radius: 50%;
+      background: #fff;
+      color: #333;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .share-message {
+      padding: 13px;
+      margin-bottom: 18px;
+      border: 1px solid #eee;
+      border-radius: 9px;
+      background: #f8f8f4;
+      color: #444;
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .share-section-label {
+      margin: 0 0 11px;
+      color: #888;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .share-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .share-option {
+      min-height: 83px;
+      padding: 11px 5px;
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      background: #fff;
+      color: #333;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .share-option:hover {
+      border-color: #aaa;
+      background: #fafafa;
+    }
+
+    .share-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 30px;
+      margin-bottom: 8px;
+    }
+
+    .share-icon svg {
+      width: 27px;
+      height: 27px;
+      display: block;
+    }
+
+    .share-native {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      border: 0;
+      border-radius: 9px;
+      background: #20211e;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .share-modal-status {
+      min-height: 18px;
+      margin-top: 11px;
+      color: #666;
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
     }
 
     @media (max-width: 600px) {
@@ -240,6 +379,7 @@
       }
 
       .result-card { padding: 17px; }
+      .share-card { padding: 18px; }
     }
 
     @media (max-width: 380px) {
@@ -255,6 +395,10 @@
       }
 
       .back-link { font-size: 9px; }
+
+      .share-card { padding: 15px; }
+      .share-options { gap: 7px; }
+      .share-option { min-height: 76px; }
     }
   </style>
 </head>
@@ -285,6 +429,8 @@
   <button class="restart-button" id="restart-button" type="button">
     Restart game ↻
   </button>
+
+  <!-- Game result -->
 
   <div class="result-overlay" id="result-overlay">
     <div class="result-card">
@@ -322,6 +468,181 @@
     </div>
   </div>
 
+  <!-- Sharing card -->
+
+  <div class="share-modal" id="share-modal">
+    <div class="share-card">
+
+      <div class="share-card-header">
+        <h3>Challenge a Friend</h3>
+
+        <button
+          class="share-close"
+          id="share-close"
+          type="button"
+          aria-label="Close sharing card"
+        >×</button>
+      </div>
+
+      <div class="share-message" id="share-message"></div>
+
+      <p class="share-section-label">Share your challenge</p>
+
+      <div class="share-options">
+
+        <!-- WhatsApp -->
+        <button class="share-option" id="share-whatsapp" type="button">
+          <span class="share-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#25D366" d="M16 2.5A13.4 13.4 0 0 0 4.5 22.8L2.7 29l6.4-1.7A13.5 13.5 0 1 0 16 2.5Z"/>
+              <path fill="#fff" d="M16 5.2a10.7 10.7 0 0 0-9.1 16.4l.3.5-1 3.5 3.6-1 .5.3A10.7 10.7 0 1 0 16 5.2Zm6.2 15.3c-.3.8-1.7 1.5-2.3 1.6-.6.1-1.3.2-2.1-.1-.5-.2-1.2-.4-2.1-.8-3.6-1.6-6-5.3-6.2-5.6-.2-.2-1.5-2-1.5-3.8s.9-2.7 1.3-3.1c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.7 1 2.5 1.1 2.7.1.2.1.5 0 .7-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.4.9 1.5 1.9 2.4 1.3 1.2 2.4 1.6 2.8 1.8.4.2.6.1.8-.1.2-.2.9-1 1.1-1.4.2-.4.5-.3.8-.2.3.1 2.1 1 2.4 1.2.4.2.6.3.7.5.1.1.1.8-.2 1.6Z"/>
+            </svg>
+          </span>
+          WhatsApp
+        </button>
+
+        <!-- Telegram -->
+        <button class="share-option" id="share-telegram" type="button">
+          <span class="share-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="15" fill="#26A5E4"/>
+              <path fill="#fff" d="m25.5 8.5-3.4 16c-.3 1.1-1 1.3-2 .8l-5.4-4-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.5 10-9c.4-.4-.1-.6-.6-.2L8.5 17.4l-5.3-1.7c-1.1-.4-1.1-1.1.2-1.6l20.7-8c1-.4 1.8.2 1.4 2.4Z"/>
+            </svg>
+          </span>
+          Telegram
+        </button>
+
+        <!-- Reddit -->
+        <button class="share-option" id="share-reddit" type="button">
+          <span class="share-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="15" fill="#FF4500"/>
+              <path fill="#fff" d="M25.5 16.1a2.5 2.5 0 0 0-4.2-1.8 12.5 12.5 0 0 0-4.4-1.3l.9-4.2 2.9.6a1.9 1.9 0 1 0 .2-1.2l-3.5-.7a.7.7 0 0 0-.8.5l-1.1 5a12.5 12.5 0 0 0-4.9 1.3 2.5 2.5 0 1 0-2.8 4.1 5.2 5.2 0 0 0-.2 1.4c0 3.4 4.2 6.2 9.4 6.2s9.4-2.8 9.4-6.2a5.2 5.2 0 0 0-.2-1.4 2.5 2.5 0 0 0-.7-2.3ZM11.3 19a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Zm9.2 3.5c-1.1 1.1-2.8 1.7-4.5 1.7s-3.4-.6-4.5-1.7a.6.6 0 0 1 .9-.9c.9.9 2.2 1.3 3.6 1.3s2.7-.4 3.6-1.3a.6.6 0 1 1 .9.9Zm.2-3.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Z"/>
+            </svg>
+          </span>
+          Reddit
+        </button>
+
+        <!-- Instagram -->
+        <button class="share-option" id="share-instagram" type="button">
+          <span class="share-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <defs>
+                <linearGradient id="instagramGradient" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FFDC80"/>
+                  <stop offset="45%" stop-color="#F77737"/>
+                  <stop offset="75%" stop-color="#E1306C"/>
+                  <stop offset="100%" stop-color="#833AB4"/>
+                </linearGradient>
+              </defs>
+              <rect x="3" y="3" width="26" height="26" rx="8" fill="url(#instagramGradient)"/>
+              <rect x="8" y="8" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2"/>
+              <circle cx="16" cy="16" r="4" fill="none" stroke="#fff" stroke-width="2"/>
+              <circle cx="22" cy="10" r="1.4" fill="#fff"/>
+            </svg>
+          </span>
+          Instagram
+        </button>
+
+        <!-- X -->
+        <button class="share-option" id="share-x" type="button">
+          <span class="share-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="30" height="30" x="1" y="1" rx="7" fill="#000"/>
+              <path fill="#fff" d="M7 6h5.7l5.2 7 6-7h1.8l-7 8.2L25 26h-5.8l-5.7-7.6L7 26H5.2l7.5-8.8L7 6Zm4.8 1.6H9.8l11 16.8h2L11.8 7.6Z"/>
+            </svg>
+          </span>
+          X
+        </button>
+
+        <!-- Facebook -->
+        <button class="share-option" id="share-facebook" type="button">
+          <span class="share-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="15" fill="#1877F2"/>
+              <path fill="#fff" d="M18.2 27V17.3h3.3l.5-3.8h-3.8v-2.4c0-1.1.3-1.9 1.9-1.9h2V5.8c-.4-.1-1.7-.2-3.2-.2-3.2 0-5.4 2-5.4 5.6v2.3H10v3.8h3.5V27h4.7Z"/>
+            </svg>
+          </span>
+          Facebook
+        </button>
+
+        <!-- LinkedIn -->
+        <button class="share-option" id="share-linkedin" type="button">
+          <span class="share-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" rx="5" fill="#0A66C2"/>
+              <path fill="#fff" d="M9 12h4v13H9V12Zm2-6a2.3 2.3 0 1 1 0 4.6A2.3 2.3 0 0 1 11 6Zm4.5 6h3.8v1.8h.1c.5-1 1.8-2.1 3.7-2.1 4 0 4.9 2.6 4.9 6V25h-4v-6.5c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V25h-4V12Z"/>
+            </svg>
+          </span>
+          LinkedIn
+        </button>
+
+        <!-- Pinterest -->
+        <button class="share-option" id="share-pinterest" type="button">
+          <span class="share-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="15" fill="#E60023"/>
+              <path fill="#fff" d="M16.5 6.2c-6 0-9.1 4.3-9.1 8 0 2.2.8 4.2 2.6 4.9.3.1.6 0 .7-.4l.3-1.3c.1-.4.1-.5-.2-.8-.5-.6-.8-1.3-.8-2.4 0-3.1 2.3-5.9 6.1-5.9 3.3 0 5.1 2 5.1 4.7 0 3.5-1.5 6.5-3.8 6.5-1.2 0-2.1-1-1.8-2.2.3-1.5 1-3.1 1-4.2 0-1-.5-1.8-1.6-1.8-1.3 0-2.3 1.4-2.3 3.2 0 1.2.4 2 .4 2s-1.3 5.3-1.5 6.2c-.4 1.8-.1 4-.1 4.2.1.1.2.1.3 0 .1-.2 1.6-2 2.1-3.7.1-.5.9-3.5.9-3.5.5 1 1.9 1.8 3.4 1.8 4.5 0 7.6-4.1 7.6-9.5 0-4.1-3.5-7.9-9.3-7.9Z"/>
+            </svg>
+          </span>
+          Pinterest
+        </button>
+
+        <!-- Email -->
+        <button class="share-option" id="share-email" type="button">
+          <span class="share-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="3" y="6" width="26" height="20" rx="3" fill="#64748b"/>
+              <path d="m4 9 12 9L28 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          Email
+        </button>
+
+        <!-- SMS -->
+        <button class="share-option" id="share-sms" type="button">
+          <span class="share-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#16A34A" d="M5 5h22a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H14l-7 4v-4H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"/>
+              <path fill="#fff" d="M9 12h14v2H9zm0 5h10v2H9z"/>
+            </svg>
+          </span>
+          Messages
+        </button>
+
+        <!-- Copy -->
+        <button class="share-option" id="share-copy" type="button">
+          <span class="share-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="10" y="4" width="17" height="20" rx="2" fill="#64748b"/>
+              <path d="M21 9H7a2 2 0 0 0-2 2v16h14a2 2 0 0 0 2-2V9Z" fill="#fff" stroke="#64748b" stroke-width="2"/>
+              <path d="M9 15h9M9 19h9M9 23h6" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          Copy text
+        </button>
+
+        <!-- Download -->
+        <button class="share-option" id="share-download" type="button">
+          <span class="share-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 4v15m-6-6 6 6 6-6M6 23v4h20v-4" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          Download card
+        </button>
+
+      </div>
+
+      <button class="share-native" id="share-native" type="button">
+        More Sharing Options
+      </button>
+
+      <div class="share-modal-status" id="share-modal-status"></div>
+
+    </div>
+  </div>
+
   <script>
     "use strict";
 
@@ -338,6 +659,11 @@
     const downloadButton = document.getElementById("download-button");
     const playAgainButton = document.getElementById("play-again-button");
     const shareStatus = document.getElementById("share-status");
+
+    const shareModal = document.getElementById("share-modal");
+    const shareMessage = document.getElementById("share-message");
+    const shareModalStatus = document.getElementById("share-modal-status");
+    const shareClose = document.getElementById("share-close");
 
     let blocks = [];
     let catches = 0;
@@ -356,6 +682,7 @@
     const pressedPointers = new Map();
 
     const BLOCK_SIZE = 10;
+
     const GAME_URL = "https://ashfun.pages.dev/block-catcher.html";
 
     const colors = [
@@ -385,6 +712,7 @@
       const hours = Math.floor(totalSeconds / 3600);
       const minutes = Math.floor((totalSeconds % 3600) / 60);
       const seconds = totalSeconds % 60;
+
       const pad = value => String(value).padStart(2, "0");
 
       return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
@@ -542,6 +870,7 @@
 
       element.addEventListener("pointerleave", event => {
         if (event.pointerType !== "mouse") return;
+
         block.paused = false;
       });
 
@@ -607,6 +936,7 @@
 
       if (jump) {
         const bounds = getBounds(block.size);
+
         block.x = random(bounds.minX, bounds.maxX);
         block.y = random(bounds.minY, bounds.maxY);
       }
@@ -666,7 +996,7 @@
       block.element.style.top = `${block.y}px`;
     }
 
-    // Generate the score card image.
+    // Generate score card.
 
     async function createChallengeCard() {
       const seconds = gameDuration / 1000;
@@ -765,28 +1095,58 @@
         });
     }
 
-    // Copy the challenge message. No messaging app is opened.
+    // Complete challenge message.
 
-    async function shareChallenge() {
+    function getChallengeMessage() {
       const modeText = gameDuration === 0
         ? "Endless mode"
         : `${gameDuration / 1000}-second challenge`;
 
-      const message =
+      return (
         `🎯 I caught ${catches} blocks in Catch Me If You Can!\n\n` +
         `Mode: ${modeText}\n\n` +
         `Think you can beat my score?\n\n` +
-        `Play here:\n${GAME_URL}`;
+        `Play here:\n${GAME_URL}`
+      );
+    }
+
+    function getShortChallengeMessage() {
+      const modeText = gameDuration === 0
+        ? "Endless mode"
+        : `${gameDuration / 1000}-second challenge`;
+
+      return (
+        `🎯 I caught ${catches} blocks in Catch Me If You Can! ` +
+        `Mode: ${modeText}. Think you can beat my score?`
+      );
+    }
+
+    // Open sharing card.
+
+    function shareChallenge() {
+      shareMessage.textContent = getChallengeMessage();
+      shareModalStatus.textContent = "";
+      shareModal.classList.add("show");
+    }
+
+    function closeShareModal() {
+      shareModal.classList.remove("show");
+    }
+
+    // Copy text.
+
+    async function copyChallengeText() {
+      const message = getChallengeMessage();
 
       try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(message);
-        } else {
-          throw new Error("Clipboard API unavailable");
+        if (!navigator.clipboard || !window.isSecureContext) {
+          throw new Error("Clipboard unavailable");
         }
 
-        shareStatus.textContent =
-          "Challenge copied! Paste it wherever you want to share it.";
+        await navigator.clipboard.writeText(message);
+
+        shareModalStatus.textContent = "Challenge text copied!";
+
       } catch (error) {
         const textArea = document.createElement("textarea");
 
@@ -809,21 +1169,146 @@
 
         textArea.remove();
 
-        if (copied) {
-          shareStatus.textContent =
-            "Challenge copied! Paste it wherever you want to share it.";
-        } else {
-          shareStatus.textContent =
-            "Could not copy automatically. Please copy the game link manually: " + GAME_URL;
-        }
+        shareModalStatus.textContent = copied
+          ? "Challenge text copied!"
+          : "Copy failed. Please copy the message manually.";
       }
     }
 
-    // Download the score card.
+    // Open a sharing URL.
+
+    function openShareUrl(url) {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // WhatsApp.
+
+    function shareOnWhatsApp() {
+      const url =
+        "https://wa.me/?text=" +
+        encodeURIComponent(getChallengeMessage());
+
+      openShareUrl(url);
+    }
+
+    // Telegram.
+
+    function shareOnTelegram() {
+      const url =
+        "https://t.me/share/url?url=" +
+        encodeURIComponent(GAME_URL) +
+        "&text=" +
+        encodeURIComponent(getShortChallengeMessage());
+
+      openShareUrl(url);
+    }
+
+    // Reddit.
+
+    function shareOnReddit() {
+      const title =
+        `I caught ${catches} blocks in Catch Me If You Can! Can you beat my score?`;
+
+      const url =
+        "https://www.reddit.com/submit?url=" +
+        encodeURIComponent(GAME_URL) +
+        "&title=" +
+        encodeURIComponent(title);
+
+      openShareUrl(url);
+    }
+
+    // X.
+
+    function shareOnX() {
+      const url =
+        "https://twitter.com/intent/tweet?text=" +
+        encodeURIComponent(getShortChallengeMessage()) +
+        "&url=" +
+        encodeURIComponent(GAME_URL);
+
+      openShareUrl(url);
+    }
+
+    // Facebook.
+
+    function shareOnFacebook() {
+      const url =
+        "https://www.facebook.com/sharer/sharer.php?u=" +
+        encodeURIComponent(GAME_URL);
+
+      openShareUrl(url);
+    }
+
+    // LinkedIn.
+
+    function shareOnLinkedIn() {
+      const url =
+        "https://www.linkedin.com/sharing/share-offsite/?url=" +
+        encodeURIComponent(GAME_URL);
+
+      openShareUrl(url);
+    }
+
+    // Pinterest.
+
+    function shareOnPinterest() {
+      const url =
+        "https://www.pinterest.com/pin/create/button/?" +
+        "url=" + encodeURIComponent(GAME_URL) +
+        "&description=" + encodeURIComponent(getChallengeMessage());
+
+      openShareUrl(url);
+    }
+
+    // Email.
+
+    function shareByEmail() {
+      const subject = "Can you beat my ASHFUN score?";
+      const body = getChallengeMessage();
+
+      window.location.href =
+        "mailto:?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+    }
+
+    // SMS / Messages.
+
+    function shareBySMS() {
+      const body = getChallengeMessage();
+
+      window.location.href =
+        "sms:?body=" + encodeURIComponent(body);
+    }
+
+    // Instagram: copy text and download score card.
+
+    async function shareOnInstagram() {
+      await copyChallengeText();
+
+      if (challengeCardBlob && challengeCardUrl) {
+        downloadChallengeCard();
+
+        shareModalStatus.textContent =
+          "Challenge copied and score card downloaded. Upload it to Instagram.";
+      } else {
+        shareModalStatus.textContent =
+          "Challenge copied. Score card is still being prepared.";
+      }
+    }
+
+    // Download score card.
 
     function downloadChallengeCard() {
       if (!challengeCardBlob || !challengeCardUrl) {
-        shareStatus.textContent = "Your score card is still being prepared.";
+        shareModalStatus.textContent =
+          "Your score card is still being prepared.";
+
+        shareStatus.textContent =
+          "Your score card is still being prepared.";
+
         return;
       }
 
@@ -837,7 +1322,53 @@
       link.remove();
 
       shareStatus.textContent = "Score card downloaded!";
+      shareModalStatus.textContent = "Score card downloaded!";
     }
+
+    // Native sharing menu.
+
+    async function nativeShare() {
+      if (!navigator.share) {
+        shareModalStatus.textContent =
+          "Native sharing is not supported in this browser. Choose another option.";
+
+        return;
+      }
+
+      try {
+        if (challengeCardBlob && navigator.canShare) {
+          const file = new File(
+            [challengeCardBlob],
+            "ashfun-challenge.png",
+            { type: "image/png" }
+          );
+
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: "ASHFUN Challenge",
+              text: getChallengeMessage(),
+              files: [file]
+            });
+
+            return;
+          }
+        }
+
+        await navigator.share({
+          title: "ASHFUN Challenge",
+          text: getChallengeMessage(),
+          url: GAME_URL
+        });
+
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          shareModalStatus.textContent =
+            "Sharing could not be opened.";
+        }
+      }
+    }
+
+    // Animation loop.
 
     function animate(timestamp) {
       if (!lastTime) lastTime = timestamp;
@@ -856,6 +1387,8 @@
         animationId = requestAnimationFrame(animate);
       }
     }
+
+    // Restart game.
 
     function startGame() {
       if (animationId !== null) {
@@ -883,7 +1416,10 @@
         : Number(modeSelect.value) * 1000;
 
       resultOverlay.classList.remove("show");
+      shareModal.classList.remove("show");
+
       shareStatus.textContent = "";
+      shareModalStatus.textContent = "";
 
       challengeCardBlob = null;
       challengePreview.removeAttribute("src");
@@ -900,11 +1436,63 @@
       animationId = requestAnimationFrame(animate);
     }
 
+    // Event listeners.
+
     restartButton.addEventListener("click", startGame);
     modeSelect.addEventListener("change", startGame);
     playAgainButton.addEventListener("click", startGame);
+
     shareButton.addEventListener("click", shareChallenge);
     downloadButton.addEventListener("click", downloadChallengeCard);
+
+    shareClose.addEventListener("click", closeShareModal);
+
+    shareModal.addEventListener("click", event => {
+      if (event.target === shareModal) {
+        closeShareModal();
+      }
+    });
+
+    document.getElementById("share-whatsapp")
+      .addEventListener("click", shareOnWhatsApp);
+
+    document.getElementById("share-telegram")
+      .addEventListener("click", shareOnTelegram);
+
+    document.getElementById("share-reddit")
+      .addEventListener("click", shareOnReddit);
+
+    document.getElementById("share-instagram")
+      .addEventListener("click", shareOnInstagram);
+
+    document.getElementById("share-x")
+      .addEventListener("click", shareOnX);
+
+    document.getElementById("share-facebook")
+      .addEventListener("click", shareOnFacebook);
+
+    document.getElementById("share-linkedin")
+      .addEventListener("click", shareOnLinkedIn);
+
+    document.getElementById("share-pinterest")
+      .addEventListener("click", shareOnPinterest);
+
+    document.getElementById("share-email")
+      .addEventListener("click", shareByEmail);
+
+    document.getElementById("share-sms")
+      .addEventListener("click", shareBySMS);
+
+    document.getElementById("share-download")
+      .addEventListener("click", downloadChallengeCard);
+
+    document.getElementById("share-copy")
+      .addEventListener("click", copyChallengeText);
+
+    document.getElementById("share-native")
+      .addEventListener("click", nativeShare);
+
+    // Keep blocks within arena after resizing.
 
     window.addEventListener("resize", () => {
       blocks.forEach(block => {
