@@ -38,6 +38,8 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
+/* NAVBAR */
+
 .navbar {
   height: 76px;
   padding: 0 8%;
@@ -81,6 +83,8 @@ a:focus-visible {
   font-weight: 800;
   letter-spacing: 1.4px;
 }
+
+/* MAIN CONTENT */
 
 .main {
   width: 100%;
@@ -127,6 +131,8 @@ a:focus-visible {
   font-size: 13px;
   line-height: 1.7;
 }
+
+/* GAME GRID */
 
 .games-grid {
   display: grid;
@@ -234,211 +240,6 @@ a:focus-visible {
 
 .game-card:hover .bottom-arrow {
   transform: translate(3px, -3px);
-}
-
-/* 404 GAME CARD ART */
-
-.art-404 {
-  isolation: isolate;
-  background: radial-gradient(ellipse at center, #f8edff 0%, #d8c6ff 75%);
-}
-
-.error-number {
-  color: #29233f;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(65px, 8vw, 100px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -8px;
-  text-shadow: 5px 5px 0 #ffffff;
-  transform: rotate(-7deg);
-  transition: transform .3s ease;
-}
-
-.game-card:hover .error-number {
-  transform: rotate(2deg) scale(1.06);
-}
-
-.error-label {
-  position: absolute;
-  bottom: 45px;
-  padding: 7px 10px;
-  border: 1px solid #29233f;
-  border-radius: 5px;
-  background: #fff;
-  color: #29233f;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  transform: rotate(3deg);
-}
-
-.error-mini {
-  position: absolute;
-  top: 27px;
-  right: 12px;
-  padding: 7px 9px;
-  border-radius: 5px;
-  background: #29233f;
-  color: white;
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: .7px;
-  transform: rotate(5deg);
-}
-
-.error-star {
-  position: absolute;
-  color: #29233f;
-  font-size: 34px;
-}
-
-.error-star-one {
-  top: 36px;
-  left: 14%;
-}
-
-.error-star-two {
-  right: 15%;
-  bottom: 48px;
-  color: #8a67d9;
-  font-size: 28px;
-}
-
-/* MOSQUITO RACKET GAME CARD ART */
-
-.art-mosquito {
-  background: #e6e8ff;
-}
-
-.mosquito-spark {
-  position: absolute;
-  color: #7764ef;
-  font-size: 30px;
-  font-weight: 700;
-}
-
-.mosquito-spark-one {
-  top: 22px;
-  left: 24px;
-  transform: rotate(-12deg);
-}
-
-.mosquito-spark-two {
-  right: 25px;
-  bottom: 55px;
-  transform: rotate(15deg);
-}
-
-.mosquito-art-icon {
-  position: absolute;
-  top: 38px;
-  left: 27%;
-  z-index: 2;
-  font-size: 43px;
-  transform: rotate(-18deg);
-  animation: mosquito-float 2s ease-in-out infinite;
-}
-
-.racket-art {
-  position: absolute;
-  right: 25%;
-  bottom: 25px;
-  width: 105px;
-  height: 190px;
-  transform: rotate(32deg);
-}
-
-.racket-art-head {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100px;
-  height: 112px;
-  border: 7px solid #29243f;
-  border-radius: 50%;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0,
-      transparent 10px,
-      rgba(111, 93, 220, .75) 11px,
-      rgba(111, 93, 220, .75) 13px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0,
-      transparent 10px,
-      rgba(111, 93, 220, .75) 11px,
-      rgba(111, 93, 220, .75) 13px
-    ),
-    #f8f7ff;
-  box-shadow: 0 0 0 4px rgba(119, 100, 239, .2);
-}
-
-.racket-art-neck {
-  position: absolute;
-  top: 104px;
-  left: 39px;
-  width: 22px;
-  height: 20px;
-  background: #29243f;
-}
-
-.racket-art-handle {
-  position: absolute;
-  top: 118px;
-  left: 36px;
-  width: 28px;
-  height: 70px;
-  border: 3px solid #29243f;
-  border-radius: 8px 8px 13px 13px;
-  background: #8a76ff;
-}
-
-.mosquito-art-label {
-  position: absolute;
-  bottom: 17px;
-  left: 18px;
-  padding: 7px 12px;
-  color: #fff;
-  background: #29243f;
-  border-radius: 5px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  transform: rotate(-4deg);
-}
-
-@keyframes mosquito-float {
-  0%, 100% {
-    transform: translateY(0) rotate(-18deg);
-  }
-
-  50% {
-    transform: translateY(-9px) rotate(-8deg);
-  }
-}
-
-/* FOOTER NOTE */
-
-.bottom-note {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 48px;
-  color: #85867c;
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  text-align: center;
-}
-
-.bottom-note span {
-  color: #8a67d9;
-  font-size: 17px;
 }
 
 /* CATCH ME IF YOU CAN CARD ART */
@@ -559,165 +360,122 @@ a:focus-visible {
   transform: translate(-10px, -8px) rotate(-25deg);
 }
 
-/* THE WATCHER CARD ART */
+/* MOSQUITO RACKET GAME CARD ART */
 
-.art-watcher {
-  position: relative;
-  isolation: isolate;
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    #55517f 0%,
-    #292747 48%,
-    #17172b 100%
-  );
-  overflow: hidden;
+.art-mosquito {
+  background: #e6e8ff;
 }
 
-.art-watcher::before {
-  content: "";
+.mosquito-spark {
   position: absolute;
-  width: 270px;
-  height: 180px;
-  top: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: #aaa3ff;
-  filter: blur(65px);
-  opacity: .25;
+  color: #7764ef;
+  font-size: 30px;
+  font-weight: 700;
 }
 
-.art-watcher::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
-  background-size: 22px 22px;
-  opacity: .12;
-  pointer-events: none;
-}
-
-.watcher-eyes {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 17px;
-  transform: translateY(-5px);
-  transition: transform .4s ease;
-}
-
-.watcher-eye {
-  position: relative;
-  width: 105px;
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 3px solid #d8d5ed;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    #ffffff 0%,
-    #f0eff8 70%,
-    #d6d3e7 100%
-  );
-  box-shadow:
-    0 0 18px #b7b1ff55,
-    0 7px 18px #00000045;
-  overflow: hidden;
-  transition: transform .4s ease;
-}
-
-.watcher-iris {
-  position: relative;
-  width: 45px;
-  height: 45px;
-  border: 3px solid #172b3a;
-  border-radius: 50%;
-  background: repeating-conic-gradient(
-    from 0deg,
-    #6f9eae 0deg 8deg,
-    #355c72 8deg 15deg
-  );
-  box-shadow:
-    inset 0 0 0 5px #294e68,
-    0 0 12px #7cb7d966;
-}
-
-.watcher-iris::after {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  width: 23px;
-  height: 23px;
-  border-radius: 50%;
-  background: #05080d;
-  box-shadow: 0 0 5px #000;
-}
-
-.watcher-iris::before {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  top: 5px;
-  left: 7px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 9px 13px 0 -4px #ffffffaa;
-}
-
-.watcher-star {
-  position: absolute;
-  z-index: 2;
-  color: #d9d4ff;
-  font-size: 27px;
-}
-
-.watcher-star-one {
-  top: 35px;
-  left: 17%;
+.mosquito-spark-one {
+  top: 22px;
+  left: 24px;
   transform: rotate(-12deg);
 }
 
-.watcher-star-two {
-  right: 17%;
-  bottom: 65px;
-  color: #aaa2ff;
-  font-size: 23px;
+.mosquito-spark-two {
+  right: 25px;
+  bottom: 55px;
+  transform: rotate(15deg);
 }
 
-.watcher-label {
+.mosquito-art-icon {
   position: absolute;
-  z-index: 3;
+  top: 38px;
+  left: 27%;
+  z-index: 2;
+  font-size: 43px;
+  transform: rotate(-18deg);
+  animation: mosquito-float 2s ease-in-out infinite;
+}
+
+.racket-art {
+  position: absolute;
+  right: 25%;
   bottom: 25px;
-  left: 50%;
-  padding: 8px 13px;
-  border: 1px solid #d9d4ff;
+  width: 105px;
+  height: 190px;
+  transform: rotate(32deg);
+}
+
+.racket-art-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 112px;
+  border: 7px solid #29243f;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 10px,
+      rgba(111, 93, 220, .75) 11px,
+      rgba(111, 93, 220, .75) 13px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 10px,
+      rgba(111, 93, 220, .75) 11px,
+      rgba(111, 93, 220, .75) 13px
+    ),
+    #f8f7ff;
+  box-shadow: 0 0 0 4px rgba(119, 100, 239, .2);
+}
+
+.racket-art-neck {
+  position: absolute;
+  top: 104px;
+  left: 39px;
+  width: 22px;
+  height: 20px;
+  background: #29243f;
+}
+
+.racket-art-handle {
+  position: absolute;
+  top: 118px;
+  left: 36px;
+  width: 28px;
+  height: 70px;
+  border: 3px solid #29243f;
+  border-radius: 8px 8px 13px 13px;
+  background: #8a76ff;
+}
+
+.mosquito-art-label {
+  position: absolute;
+  bottom: 17px;
+  left: 18px;
+  padding: 7px 12px;
+  color: #fff;
+  background: #29243f;
   border-radius: 5px;
-  background: #f8f6ff;
-  color: #29233f;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1.7px;
-  white-space: nowrap;
-  transform: translateX(-50%) rotate(-3deg);
-  box-shadow: 3px 4px 0 #09091655;
+  letter-spacing: 2px;
+  transform: rotate(-4deg);
 }
 
-.game-card:hover .watcher-eyes {
-  transform: translateY(-8px) scale(1.06);
+@keyframes mosquito-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-18deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(-8deg);
+  }
 }
 
-.game-card:hover .watcher-eye {
-  transform: scaleY(.94);
-}
-
-/* THE DELAYED SHADOW CARD ART */
+/* AFTERTRACE CARD ART */
 
 .art-dots {
   position: relative;
@@ -782,6 +540,27 @@ a:focus-visible {
   transform: translateX(-50%) rotate(8deg);
 }
 
+/* BOTTOM NOTE */
+
+.bottom-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 48px;
+  color: #85867c;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-align: center;
+}
+
+.bottom-note span {
+  color: #8a67d9;
+  font-size: 17px;
+}
+
 /* FOOTER */
 
 .site-footer {
@@ -794,7 +573,7 @@ a:focus-visible {
 
 .footer-main {
   display: grid;
-  grid-template-columns: 1.5fr 1fr .7fr;
+  grid-template-columns: 1.5fr 1fr;
   gap: 55px;
   max-width: 1100px;
   margin: 0 auto;
@@ -813,8 +592,7 @@ a:focus-visible {
   color: #8a67d9;
 }
 
-.footer-about p,
-.footer-social p {
+.footer-about p {
   max-width: 310px;
   margin: 12px 0 0;
   color: var(--muted);
@@ -828,58 +606,6 @@ a:focus-visible {
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.3px;
-}
-
-.social-icons {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.social-icon {
-  width: 39px;
-  height: 39px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #dcdcd3;
-  border-radius: 50%;
-  background: #f8f8f4;
-  color: #777970;
-  cursor: default;
-}
-
-.social-icon svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.social-icon:last-child svg {
-  fill: currentColor;
-  stroke: none;
-}
-
-.social-icon:last-child svg path {
-  fill: currentColor;
-}
-
-.social-icon .social-dot {
-  fill: currentColor;
-  stroke: none;
-}
-
-.social-coming-soon {
-  display: block;
-  margin-top: 10px;
-  color: #999a91;
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 1px;
 }
 
 .footer-links {
@@ -927,158 +653,6 @@ a:focus-visible {
   color: #8a67d9;
   font-size: 14px;
   vertical-align: -2px;
-}
-
-/* SNEAKY GHOST */
-
-.peek-ghost {
-  position: fixed;
-  z-index: 1000;
-  right: 0;
-  bottom: 24%;
-  width: 94px;
-  height: 104px;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(105%);
-  filter: drop-shadow(0 5px 7px #20211e18);
-}
-
-.peek-ghost.is-peeking {
-  animation: ghost-peek 3.3s ease-in-out both;
-}
-
-.ghost-body {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 75px;
-  height: 82px;
-  border: 2px solid #d8d7e7;
-  border-bottom: 0;
-  border-radius: 42px 42px 12px 12px;
-  background: #fff;
-  box-shadow: inset -8px 0 0 #f0eff8;
-}
-
-.ghost-tail {
-  position: absolute;
-  right: -2px;
-  bottom: -1px;
-  left: -2px;
-  height: 17px;
-  background: #fff;
-  clip-path: polygon(
-    0 0, 16% 65%, 31% 10%, 48% 85%,
-    66% 15%, 83% 65%, 100% 0, 100% 100%, 0 100%
-  );
-}
-
-.ghost-eyes {
-  position: absolute;
-  top: 27px;
-  left: 18px;
-  display: flex;
-  gap: 17px;
-}
-
-.ghost-eye {
-  width: 8px;
-  height: 11px;
-  border-radius: 50%;
-  background: #20211e;
-  transform-origin: center;
-  animation: ghost-blink 4s infinite;
-}
-
-.ghost-mouth {
-  position: absolute;
-  top: 46px;
-  left: 32px;
-  width: 9px;
-  height: 12px;
-  border-radius: 50%;
-  background: #20211e;
-}
-
-.ghost-speech {
-  position: absolute;
-  z-index: 2;
-  top: -4px;
-  right: 62px;
-  width: max-content;
-  max-width: 130px;
-  padding: 8px 10px;
-  border: 1px solid #e8e6df;
-  border-radius: 10px 10px 2px 10px;
-  background: white;
-  color: #33342e;
-  font-size: 11px;
-  font-weight: 800;
-  box-shadow: 0 4px 12px #20211e0c;
-  opacity: 0;
-  transform: translateY(5px) scale(.9);
-}
-
-.peek-ghost.is-peeking .ghost-speech {
-  animation: ghost-speech 3.3s ease both;
-}
-
-@keyframes ghost-peek {
-  0% {
-    opacity: 0;
-    transform: translateX(105%) rotate(8deg);
-  }
-
-  12% {
-    opacity: 1;
-    transform: translateX(22%) rotate(-5deg);
-  }
-
-  22% {
-    transform: translateX(12%) rotate(4deg);
-  }
-
-  32% {
-    transform: translateX(17%) rotate(-3deg);
-  }
-
-  58%, 78% {
-    opacity: 1;
-    transform: translateX(12%) rotate(0deg);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateX(105%) rotate(8deg);
-  }
-}
-
-@keyframes ghost-speech {
-  0%, 18% {
-    opacity: 0;
-    transform: translateY(5px) scale(.9);
-  }
-
-  28%, 68% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  82%, 100% {
-    opacity: 0;
-    transform: translateY(5px) scale(.9);
-  }
-}
-
-@keyframes ghost-blink {
-  0%, 43%, 47%, 100% {
-    transform: scaleY(1);
-  }
-
-  45% {
-    transform: scaleY(.12);
-  }
 }
 
 /* RESPONSIVE DESIGN */
@@ -1199,23 +773,6 @@ a:focus-visible {
     letter-spacing: .8px;
   }
 
-  .watcher-eye {
-    width: 95px;
-    height: 68px;
-  }
-
-  .watcher-iris {
-    width: 39px;
-    height: 39px;
-  }
-
-  .watcher-iris::after {
-    top: 7px;
-    left: 7px;
-    width: 20px;
-    height: 20px;
-  }
-
   .site-footer {
     margin-top: 18px;
     padding: 32px 20px 17px;
@@ -1234,8 +791,7 @@ a:focus-visible {
     font-size: 23px;
   }
 
-  .footer-about p,
-  .footer-social p {
+  .footer-about p {
     font-size: 11px;
   }
 
@@ -1264,10 +820,7 @@ a:focus-visible {
 
   .game-card,
   .card-arrow,
-  .bottom-arrow,
-  .error-number,
-  .watcher-eyes,
-  .watcher-eye {
+  .bottom-arrow {
     transition: none !important;
   }
 
