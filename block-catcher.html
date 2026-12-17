@@ -400,6 +400,90 @@
       .share-options { gap: 7px; }
       .share-option { min-height: 76px; }
     }
+
+    /* Added: compact first-visit instructions card. Existing game styles remain unchanged. */
+    .instructions-overlay {
+      position: fixed;
+      inset: 66px 0 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 12px;
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .instructions-overlay.show {
+      display: flex;
+    }
+
+    .instructions-card {
+      width: min(100%, 340px);
+      max-height: min(62dvh, 430px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 18px;
+      border: 1px solid #e5e5e5;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.13);
+      pointer-events: auto;
+      backdrop-filter: blur(5px);
+    }
+
+    .instructions-heading {
+      margin: 0 0 10px;
+      color: #20211e;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .instructions-card p,
+    .instructions-card li {
+      color: #555;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .instructions-card p {
+      margin: 0 0 9px;
+    }
+
+    .instructions-card ul {
+      margin: 0 0 12px;
+      padding-left: 18px;
+    }
+
+    .instructions-card li {
+      margin-bottom: 5px;
+    }
+
+    .instructions-close {
+      position: sticky;
+      bottom: 0;
+      width: 100%;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #20211e;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .instructions-overlay {
+        inset: 58px 0 0;
+        padding-top: 12px;
+      }
+
+      .instructions-card {
+        max-height: 58dvh;
+        padding: 15px;
+      }
+    }
   </style>
 </head>
 
@@ -425,6 +509,22 @@
   </header>
 
   <main class="arena" id="arena"></main>
+
+  <!-- Added: first-visit instructions. The game remains visible and active behind this card. -->
+  <div class="instructions-overlay" id="instructions-overlay">
+    <section class="instructions-card" role="dialog" aria-labelledby="instructions-heading">
+      <h2 class="instructions-heading" id="instructions-heading">How to Play</h2>
+      <p>Your goal is simple: catch the tiny moving block. It won't stay still, so keep your eyes on it!</p>
+      <ul>
+        <li><strong>Catch the block:</strong> Click it with your mouse, or tap it on a touchscreen.</li>
+        <li><strong>Earn points:</strong> Every successful catch adds 1 to your score, and a new block appears straight away.</li>
+        <li><strong>Choose your mode:</strong> Play without a time limit in Endless mode, or see how many you can catch in 60 or 90 seconds.</li>
+        <li><strong>Watch the difficulty:</strong> After 10 catches, blocks change colour and move faster. As your score rises, they become even harder to predict.</li>
+        <li><strong>Challenge someone:</strong> Try to beat your best score, then share your result and see if your friends can do better.</li>
+      </ul>
+      <button class="instructions-close" id="instructions-close" type="button">Got it — let me play</button>
+    </section>
+  </div>
 
   <button class="restart-button" id="restart-button" type="button">
     Restart game ↻
@@ -1512,6 +1612,17 @@
         block.element.style.top = `${block.y}px`;
       });
     });
+
+
+   // Show the instructions every time the game page is opened.
+const instructionsOverlay = document.getElementById("instructions-overlay");
+const instructionsClose = document.getElementById("instructions-close");
+
+instructionsOverlay.classList.add("show");
+
+instructionsClose.addEventListener("click", () => {
+  instructionsOverlay.classList.remove("show");
+});
 
     startGame();
   </script>
