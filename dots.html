@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Draw with dots. Watch the grid follow your movement.">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Draw, create ripples and experiment with a living grid of dots in Aftertrace.">
 <title>Aftertrace — ASHFUN</title>
 
 <style>
@@ -16,15 +17,44 @@ html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #ffffff;
+    background: #fff;
 }
 
 canvas {
-    display: block;
+    position: fixed;
+    inset: 0;
     width: 100%;
     height: 100%;
     touch-action: none;
-    cursor: default;
+    cursor: crosshair;
+}
+
+.mood-control {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 5;
+    background: rgba(255,255,255,.9);
+    border: 1px solid #dedede;
+    border-radius: 30px;
+    padding: 9px 14px;
+    color: #333;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.mood-control:hover {
+    background: #eee;
+}
+
+@media(max-width: 520px) {
+    .mood-control {
+        top: 15px;
+        right: 15px;
+        padding: 8px 12px;
+        font-size: 11px;
+    }
 }
 </style>
 </head>
@@ -33,18 +63,21 @@ canvas {
 
 <canvas id="dots"></canvas>
 
+<button class="mood-control" id="colourButton">Change mood</button>
+
 <script>
 const canvas = document.getElementById("dots");
 const ctx = canvas.getContext("2d");
 
-const spacing = 24;
+const spacing = 25;
 const radius = 2;
-const influenceRadius = 75;
-const followStrength = 0.09;
+const influenceRadius = 78;
+
+const followStrength = 0.085;
 const returnStrength = 0.045;
 
 const stopDelay = 700;
-const holdDuration = 1800;
+const holdDuration = 2200;
 
 let width = 0;
 let height = 0;
@@ -52,6 +85,7 @@ let dpr = 1;
 
 let dots = [];
 let path = [];
+let pathBuckets = new Map();
 
 let drawing = false;
 let lastPointer = null;
@@ -59,7 +93,17 @@ let lastMoveTime = 0;
 let shapeFinishedTime = 0;
 let returning = false;
 
-let animationFrame = 0;
+let ripples = [];
+let paletteIndex = 0;
+
+const palettes = [
+    { background: "#ffffff", dot: "#444444" },
+    { background: "#101114", dot: "#eeeeee" },
+    { background: "#f1f0ff", dot: "#635bdb" },
+    { background: "#fff4ed", dot: "#d46c42" },
+    { background: "#eff9f5", dot: "#287e68" },
+    { background: "#fff1f5", dot: "#d34f7b" }
+];
 
 function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -70,17 +114,11 @@ function resize() {
     canvas.width = width * dpr;
     canvas.height = height * dpr;
 
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
-
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     createDots();
-
-    path = [];
-    drawing = false;
-    returning = false;
-    lastPointer = null;
+    clearDrawing();
+    ripples = [];
 }
 
 function createDots() {
@@ -109,10 +147,39 @@ function createDots() {
     }
 }
 
-// Add cursor positions to the drawing path.
+function clearDrawing() {
+    path = [];
+    pathBuckets.clear();
+    drawing = false;
+    returning = false;
+    lastPointer = null;
+}
+
+function bucketKey(x, y) {
+    const bx = Math.floor(x / influenceRadius);
+    const by = Math.floor(y / influenceRadius);
+
+    return bx + "," + by;
+}
+
+function rebuildBuckets() {
+    pathBuckets.clear();
+
+    for (const point of path) {
+        const key = bucketKey(point.x, point.y);
+
+        if (!pathBuckets.has(key)) {
+            pathBuckets.set(key, []);
+        }
+
+        pathBuckets.get(key).push(point);
+    }
+}
+
 function addPathPoint(x, y) {
     if (path.length === 0) {
         path.push({ x, y });
+        rebuildBuckets();
         return;
     }
 
@@ -120,10 +187,9 @@ function addPathPoint(x, y) {
 
     const dx = x - previous.x;
     const dy = y - previous.y;
-    const distance = Math.sqrt(dx * dx + dy * dy);
+    const distance = Math.hypot(dx, dy);
 
-    // Add points at regular intervals for a smooth path.
-    const steps = Math.max(1, Math.ceil(distance / 5));
+    const steps = Math.max(1, Math.ceil(distance / 7));
 
     for (let i = 1; i <= steps; i++) {
         const t = i / steps;
@@ -134,13 +200,14 @@ function addPathPoint(x, y) {
         });
     }
 
-    // Limit path size to keep performance stable.
-    if (path.length > 1000) {
-        path.splice(0, 200);
+    if (path.length > 700) {
+        path.splice(0, 100);
     }
+
+    rebuildBuckets();
 }
 
-function getPointerPosition(event) {
+function getPointer(event) {
     const rect = canvas.getBoundingClientRect();
 
     return {
@@ -155,8 +222,9 @@ function startDrawing(event) {
     drawing = true;
     returning = false;
     path = [];
+    pathBuckets.clear();
 
-    const pointer = getPointerPosition(event);
+    const pointer = getPointer(event);
 
     lastPointer = pointer;
     lastMoveTime = performance.now();
@@ -169,18 +237,18 @@ function startDrawing(event) {
 }
 
 function moveDrawing(event) {
-    const pointer = getPointerPosition(event);
-
-    if (!drawing) {
-        return;
-    }
+    if (!drawing) return;
 
     event.preventDefault();
 
-    const dx = pointer.x - lastPointer.x;
-    const dy = pointer.y - lastPointer.y;
+    const pointer = getPointer(event);
 
-    if (Math.sqrt(dx * dx + dy * dy) > 1) {
+    const distance = Math.hypot(
+        pointer.x - lastPointer.x,
+        pointer.y - lastPointer.y
+    );
+
+    if (distance > 1) {
         addPathPoint(pointer.x, pointer.y);
 
         lastPointer = pointer;
@@ -198,37 +266,67 @@ function stopDrawing() {
 
 function findClosestPathPoint(x, y) {
     let closest = null;
-    let minDistanceSquared = influenceRadius * influenceRadius;
+    let minDistance = influenceRadius * influenceRadius;
 
-    for (let i = 0; i < path.length; i++) {
-        const point = path[i];
+    const bx = Math.floor(x / influenceRadius);
+    const by = Math.floor(y / influenceRadius);
 
-        const dx = point.x - x;
-        const dy = point.y - y;
+    for (let oy = -1; oy <= 1; oy++) {
+        for (let ox = -1; ox <= 1; ox++) {
+            const key = (bx + ox) + "," + (by + oy);
+            const bucket = pathBuckets.get(key);
 
-        const distanceSquared = dx * dx + dy * dy;
+            if (!bucket) continue;
 
-        if (distanceSquared < minDistanceSquared) {
-            minDistanceSquared = distanceSquared;
-            closest = point;
+            for (const point of bucket) {
+                const dx = point.x - x;
+                const dy = point.y - y;
+                const distance = dx * dx + dy * dy;
+
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closest = point;
+                }
+            }
         }
     }
 
     return closest;
 }
 
+function createRipple(x, y) {
+    ripples.push({
+        x,
+        y,
+        radius: 0,
+        strength: 1
+    });
+
+    if (ripples.length > 5) {
+        ripples.shift();
+    }
+}
+
+function updateRipples() {
+    for (let i = ripples.length - 1; i >= 0; i--) {
+        const ripple = ripples[i];
+
+        ripple.radius += 5;
+        ripple.strength *= 0.965;
+
+        if (ripple.strength < 0.025) {
+            ripples.splice(i, 1);
+        }
+    }
+}
+
 function updateDots() {
     const now = performance.now();
 
-    // Detect when the user stops moving.
-    if (
-        drawing &&
-        now - lastMoveTime > stopDelay
-    ) {
+    if (drawing && now - lastMoveTime > stopDelay) {
         stopDrawing();
     }
 
-    // Hold the completed drawing before returning to the grid.
     if (
         !drawing &&
         path.length > 0 &&
@@ -246,23 +344,31 @@ function updateDots() {
         }
 
         if (target) {
-            // Pull nearby dots towards the user's drawing.
-            const dx = target.x - dot.x;
-            const dy = target.y - dot.y;
-
-            dot.vx += dx * followStrength;
-            dot.vy += dy * followStrength;
+            dot.vx += (target.x - dot.x) * followStrength;
+            dot.vy += (target.y - dot.y) * followStrength;
 
         } else if (returning || path.length === 0) {
-            // Bring dots back to their original grid positions.
-            const dx = dot.homeX - dot.x;
-            const dy = dot.homeY - dot.y;
-
-            dot.vx += dx * returnStrength;
-            dot.vy += dy * returnStrength;
+            dot.vx += (dot.homeX - dot.x) * returnStrength;
+            dot.vy += (dot.homeY - dot.y) * returnStrength;
         }
 
-        // Smooth movement and damping.
+        for (const ripple of ripples) {
+            const dx = dot.x - ripple.x;
+            const dy = dot.y - ripple.y;
+            const distance = Math.hypot(dx, dy);
+
+            if (distance < ripple.radius + 30 && distance > 0) {
+                const difference = ripple.radius - distance;
+
+                if (Math.abs(difference) < 25) {
+                    const force = ripple.strength * 1.5;
+
+                    dot.vx += (dx / distance) * force;
+                    dot.vy += (dy / distance) * force;
+                }
+            }
+        }
+
         dot.vx *= 0.82;
         dot.vy *= 0.82;
 
@@ -270,15 +376,14 @@ function updateDots() {
         dot.y += dot.vy;
     }
 
-    // Clear the path after the dots have returned.
     if (returning) {
         let allReturned = true;
 
         for (const dot of dots) {
-            const dx = dot.homeX - dot.x;
-            const dy = dot.homeY - dot.y;
-
-            if (Math.abs(dx) > 0.8 || Math.abs(dy) > 0.8) {
+            if (
+                Math.abs(dot.homeX - dot.x) > 0.8 ||
+                Math.abs(dot.homeY - dot.y) > 0.8
+            ) {
                 allReturned = false;
                 break;
             }
@@ -292,37 +397,76 @@ function updateDots() {
                 dot.vy = 0;
             }
 
-            path = [];
-            returning = false;
+            clearDrawing();
         }
     }
 }
 
 function draw() {
-    ctx.clearRect(0, 0, width, height);
+    const palette = palettes[paletteIndex];
 
-    ctx.fillStyle = "#444444";
+    ctx.fillStyle = palette.background;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = palette.dot;
 
     for (const dot of dots) {
         ctx.beginPath();
         ctx.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
         ctx.fill();
     }
+
+    ctx.save();
+    ctx.strokeStyle = palette.dot;
+
+    for (const ripple of ripples) {
+        ctx.globalAlpha = ripple.strength * 0.3;
+        ctx.lineWidth = 1.2;
+
+        ctx.beginPath();
+        ctx.arc(
+            ripple.x,
+            ripple.y,
+            ripple.radius,
+            0,
+            Math.PI * 2
+        );
+        ctx.stroke();
+    }
+
+    ctx.restore();
 }
 
 function animate() {
     updateDots();
+    updateRipples();
     draw();
 
-    animationFrame = requestAnimationFrame(animate);
+    requestAnimationFrame(animate);
+}
+
+function changePalette() {
+    paletteIndex = (paletteIndex + 1) % palettes.length;
+
+    document.body.style.background =
+        palettes[paletteIndex].background;
 }
 
 canvas.addEventListener("pointerdown", startDrawing);
 canvas.addEventListener("pointermove", moveDrawing);
-
 canvas.addEventListener("pointerup", stopDrawing);
 canvas.addEventListener("pointercancel", stopDrawing);
 canvas.addEventListener("lostpointercapture", stopDrawing);
+
+canvas.addEventListener("click", event => {
+    if (drawing) return;
+
+    const pointer = getPointer(event);
+    createRipple(pointer.x, pointer.y);
+});
+
+document.getElementById("colourButton")
+    .addEventListener("click", changePalette);
 
 window.addEventListener("resize", resize);
 
