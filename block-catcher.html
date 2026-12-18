@@ -510,21 +510,32 @@
 
   <main class="arena" id="arena"></main>
 
-  <!-- Added: first-visit instructions. The game remains visible and active behind this card. -->
-  <div class="instructions-overlay" id="instructions-overlay">
-    <section class="instructions-card" role="dialog" aria-labelledby="instructions-heading">
-      <h2 class="instructions-heading" id="instructions-heading">How to Play</h2>
-      <p>Your goal is simple: catch the tiny moving block. It won't stay still, so keep your eyes on it!</p>
-      <ul>
-        <li><strong>Catch the block:</strong> Click it with your mouse, or tap it on a touchscreen.</li>
-        <li><strong>Earn points:</strong> Every successful catch adds 1 to your score, and a new block appears straight away.</li>
-        <li><strong>Choose your mode:</strong> Play without a time limit in Endless mode, or see how many you can catch in 60 or 90 seconds.</li>
-        <li><strong>Watch the difficulty:</strong> After 10 catches, blocks change colour and move faster. As your score rises, they become even harder to predict.</li>
-        <li><strong>Challenge someone:</strong> Try to beat your best score, then share your result and see if your friends can do better.</li>
-      </ul>
-      <button class="instructions-close" id="instructions-close" type="button">Got it — let me play</button>
-    </section>
-  </div>
+<!-- Added: first-visit instructions. The game remains visible and active behind this card. -->
+<div class="instructions-overlay" id="instructions-overlay">
+  <section class="instructions-card" role="dialog" aria-labelledby="instructions-heading">
+    <h2 class="instructions-heading" id="instructions-heading">How to Play</h2>
+
+    <p>Your mission is simple: catch the moving block. But don't get too comfortable — things are about to get interesting!</p>
+
+    <ul>
+      <li><strong>Catch the first block:</strong> Click it with your mouse or tap it on a touchscreen to score your first point.</li>
+
+      <li><strong>Catch the next one:</strong> Every successful catch makes a new block appear. Your next target is always the new block!</li>
+
+      <li><strong>No double points:</strong> Each block can be caught only once. Catching an already-caught block won't earn you any points.</li>
+
+      <li><strong>Reach 10 catches:</strong> Keep going until you catch 10 blocks. Something unexpected is waiting for you. Can you make it?</li>
+
+      <li><strong>Choose your mode:</strong> Play endlessly or test your catching skills in the 60- or 90-second challenge.</li>
+
+      <li><strong>Challenge your friends:</strong> Think you've got a good score? Share it with your friends, challenge them to beat it, and see who does better.</li>
+    </ul>
+
+    <button class="instructions-close" id="instructions-close" type="button">
+      Got it — let me play
+    </button>
+  </section>
+</div>
 
   <button class="restart-button" id="restart-button" type="button">
     Restart game ↻
